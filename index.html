@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background: #fff0f5;
+    }
+
+    .btn {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    #seaLion {
+      width: 220px;
+      margin-top: 20px;
+      display: none;
+      border-radius: 10px;
+    }
+
+    #message {
+      font-size: 22px;
+      margin-top: 15px;
+      color: #d63384;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Vrei sa fii Valentine-ul meu? &hearts;</h1>
+
+  <button class="btn" onclick="sayYes()">Yes</button>
+  <button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+
+  <p id="message"></p>
+
+  <img src="487314399_1112797920892084_6963046429875425312_n.jpeg" width="250">
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function sayYes() {
+      document.getElementById("message").innerHTML =
+        "Bravo blea, mancati-as pula &hearts;";
+
+
+      // CONFETTI BLAST
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+
+      // extra confetti rain
+      setTimeout(() => {
+        confetti({ particleCount: 100, spread: 120 });
+      }, 400);
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+
+      btn.style.position = "absolute";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+  </script>
+</body>
+</html>
